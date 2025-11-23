@@ -1,0 +1,23 @@
+{{> header }}
+
+<h2 class="mb-4">{{receita.titulo}}</h2>
+
+<p><strong>Tempo de preparo:</strong> {{receita.tempo}} minutos</p>
+
+<h4>Ingredientes</h4>
+<pre>{{receita.ingredientes}}</pre>
+
+<h4>Modo de preparo</h4>
+<pre>{{receita.modoPreparo}}</pre>
+
+<a href="/receitas/{{receita.id}}/editar" class="btn btn-warning"><i class="bi bi-pencil-square me-1"></i> Editar</a>
+
+<form action="/receitas/{{receita.id}}/deletar" method="POST" style="display:inline;">
+    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Deseja realmente excluir?')">
+        <i class="bi bi-trash-fill me-1"></i> Excluir
+    </button>
+</form>
+
+<a href="/" class="btn btn-secondary"><i class="bi bi-arrow-left-circle me-1"></i> Voltar</a>
+
+{{> footer }}

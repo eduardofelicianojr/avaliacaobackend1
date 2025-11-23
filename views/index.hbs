@@ -1,0 +1,37 @@
+<h2 class="mb-4">Sistema de Receitas</h2>
+
+{{> header }}
+
+{{#if receitas.length}}
+  <div class="row">
+    {{#each receitas}}
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">{{this.titulo}}</h5>
+
+            <p><strong>Tempo:</strong> {{this.tempo}} min</p>
+
+            <a href="/receitas/{{this.id}}" class="btn btn-sm btn-info mb-2"> Visualizar</a>
+
+            <a href="/receitas/{{this.id}}/editar" class="btn btn-sm btn-warning mb-2"> Editar</a>
+
+            <form action="/receitas/{{this.id}}/deletar" method="POST" style="display:inline">
+              <button type="submit" class="btn btn-sm btn-danger"
+                      onclick="return confirm('Deseja realmente excluir?')">
+                <i class="bi bi-trash-fill me-1"></i> Excluir
+              </button>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+{{else}}
+  <p class="alert alert-secondary">Nenhuma receita cadastrada ainda.</p>
+
+<a href="/receitas/criar" class="btn btn-primary mb-4"><i class="bi bi-plus-circle me-1"></i> Criar Nova Receita</a>
+{{/if}}
+
+{{> footer }}

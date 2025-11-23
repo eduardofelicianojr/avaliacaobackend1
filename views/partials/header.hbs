@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <title>{{title}}</title>
+
+  <link rel="stylesheet" href="/stylesheets/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/stylesheets/style.css">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+</head>
+
+<body>
+
+  <nav class="nav nav-pills nav-fill bg-light p-3 mb-4">
+
+    <a class="nav-link {{#if principal}}active{{/if}}" href="/"><i class="bi bi-house-door-fill me-1"></i>Sistema de Receitas</a>
+    <a class="nav-link {{#if sobre}}active{{/if}}" href="/sobre"><i class="bi bi-info-circle-fill me-1"></i>Sobre</a>
+    <a class="nav-link {{#if criar}}active{{/if}}" href="/criar"><i class="bi bi-plus-circle-fill me-1"></i>Nova Receita</a>
+    <a class="nav-link {{#if pesquisa}}active{{/if}}" href="/pesquisa"><i class="bi bi-search-heart-fill me-1"></i>Pesquisa Receita</a>
+
+  </nav>

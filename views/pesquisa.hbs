@@ -1,0 +1,28 @@
+<h2 class="mb-4">Consulta Receitas</h2>
+
+{{> header }}
+
+<form method="POST" action="/pesquisa">
+    <div class="input-group mb-3">
+        <input type="text" class="form-control" name="termo" placeholder="Digite parte do título" value="{{termo}}">
+        <button class="btn btn-primary">Buscar</button>
+    </div>
+</form>
+
+{{#if resultados}}
+    <h4>Resultados:</h4>
+    <ul class="list-group">
+        {{#each resultados}}
+        <li class="list-group-item">
+            <a href="/receitas/{{id}}">{{titulo}}</a>
+        </li>
+        {{/each}}
+    </ul>
+
+{{else}}
+    <div class="alert alert-info mt-3">
+        Nenhuma receita encontrada.
+    </div>
+{{/if}}
+
+{{> footer }}

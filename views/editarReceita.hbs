@@ -1,0 +1,32 @@
+{{> header }}
+
+<h2 class="mb-4">Editar Receita</h2>
+
+<form action="/receitas/{{receita.id}}/editar" method="POST">
+
+    <div class="mb-3">
+        <label class="form-label">Título</label>
+        <input type="text" class="form-control" name="titulo" value="{{receita.titulo}}" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Ingredientes</label>
+        <textarea class="form-control" name="ingredientes" rows="4" required>{{receita.ingredientes}}</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Modo de Preparo</label>
+        <textarea class="form-control" name="modoPreparo" rows="6" required>{{receita.modoPreparo}}</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Tempo (minutos)</label>
+        <input type="number" class="form-control" name="tempo" value="{{receita.tempo}}" min="1" required>
+    </div>
+
+    <button type="submit" class="btn btn-warning">Salvar Alterações</button>
+    <a href="/" class="btn btn-secondary">Voltar</a>
+
+</form>
+
+{{> footer }}
